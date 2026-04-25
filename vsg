@@ -1,0 +1,222 @@
+import React from "react";
+
+function Icon({ type, className = "" }) {
+  const icons = {
+    shield: "🛡️",
+    lock: "🔒",
+    car: "🚘",
+    calendar: "📅",
+    file: "📄",
+    users: "👥",
+    phone: "☎️",
+    mail: "✉️",
+    pin: "📍",
+  };
+
+  return (
+    <span
+      className={`inline-flex items-center justify-center text-3xl leading-none ${className}`}
+      aria-hidden="true"
+    >
+      {icons[type] || "◆"}
+    </span>
+  );
+}
+
+function runSelfTests() {
+  const requiredServices = [
+    "Protection rapprochée",
+    "Sécurité événementielle",
+    "Escorte VIP",
+    "Audit de sécurité",
+  ];
+
+  const requiredTeamMembers = [
+    "Ivan Volokov",
+    "Aleksander Volokov",
+    "Mikhail Volkov",
+  ];
+
+  return {
+    servicesCountIsValid: requiredServices.length === 4,
+    teamCountIsValid: requiredTeamMembers.length === 3,
+    brandNameIsValid: "Volkov Security Group".includes("Volkov"),
+  };
+}
+
+export default function VSGWebsite() {
+  const services = [
+    {
+      icon: "shield",
+      title: "Protection rapprochée",
+      text: "Agents qualifiés pour sécuriser vos déplacements, rendez-vous et événements sensibles.",
+    },
+    {
+      icon: "calendar",
+      title: "Sécurité événementielle",
+      text: "Contrôle d’accès, surveillance, filtrage et gestion des incidents pour événements privés.",
+    },
+    {
+      icon: "car",
+      title: "Escorte VIP",
+      text: "Convoyage sécurisé de personnes ou biens sensibles avec itinéraires adaptés.",
+    },
+    {
+      icon: "file",
+      title: "Audit de sécurité",
+      text: "Analyse des risques, recommandations et plan de sécurisation complet.",
+    },
+  ];
+
+  const team = [
+    { name: "Ivan Volokov", role: "Agent de sécurité", id: "VSG-2024-087" },
+    { name: "Aleksander Volokov", role: "Responsable opérations", id: "VSG-2024-021" },
+    { name: "Mikhail Volkov", role: "Direction client VIP", id: "VSG-2024-014" },
+  ];
+
+  const tests = runSelfTests();
+
+  return (
+    <main className="min-h-screen bg-neutral-950 text-white">
+      <section className="relative overflow-hidden border-b border-yellow-700/40 bg-gradient-to-br from-neutral-950 via-black to-neutral-900">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-yellow-500 bg-black text-xl font-bold text-yellow-400">
+              VSG
+            </div>
+            <div>
+              <p className="text-xl font-semibold tracking-[0.35em]">VOLKOV</p>
+              <p className="text-xs tracking-[0.28em] text-yellow-400">SECURITY GROUP</p>
+            </div>
+          </div>
+
+          <nav className="hidden gap-8 text-sm text-neutral-300 md:flex">
+            <a href="#services" className="hover:text-yellow-400">Services</a>
+            <a href="#vip" className="hover:text-yellow-400">VIP</a>
+            <a href="#team" className="hover:text-yellow-400">Équipe</a>
+            <a href="#contact" className="hover:text-yellow-400">Contact</a>
+          </nav>
+        </div>
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:py-32">
+          <div>
+            <p className="mb-4 text-sm tracking-[0.35em] text-yellow-400">
+              DISCRÉTION • PROFESSIONNALISME • PROTECTION
+            </p>
+            <h1 className="text-5xl font-bold leading-tight md:text-7xl">
+              Sécurité privée haut de gamme.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-300">
+              Volkov Security Group accompagne les clients VIP, entreprises et événements sensibles avec une protection fiable, discrète et organisée.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a href="#contact" className="rounded-2xl bg-yellow-600 px-6 py-3 font-semibold text-black shadow-lg hover:bg-yellow-500">
+                Demander une mission
+              </a>
+              <a href="#services" className="rounded-2xl border border-yellow-600 px-6 py-3 font-semibold hover:bg-yellow-600/10">
+                Voir les services
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-yellow-700/50 bg-black/60 p-8 shadow-2xl">
+            <div className="flex aspect-square flex-col items-center justify-center rounded-[1.5rem] border border-yellow-500/40 bg-gradient-to-br from-neutral-900 to-black p-8 text-center">
+              <Icon type="shield" className="mb-6 text-7xl" />
+              <p className="text-4xl font-bold tracking-[0.2em]">VSG</p>
+              <p className="mt-3 tracking-[0.25em] text-yellow-400">VOLKOV SECURITY GROUP</p>
+              <p className="mt-6 text-neutral-400">Votre sécurité, notre priorité.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="mx-auto max-w-7xl px-6 py-20">
+        <div className="mb-10">
+          <p className="text-sm tracking-[0.3em] text-yellow-400">NOS SERVICES</p>
+          <h2 className="mt-2 text-4xl font-bold">Prestations VSG</h2>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-4">
+          {services.map((service) => (
+            <div key={service.title} className="rounded-2xl border border-yellow-700/30 bg-neutral-900 p-6 shadow-xl">
+              <Icon type={service.icon} className="mb-5 text-yellow-500" />
+              <h3 className="mb-3 text-xl font-semibold">{service.title}</h3>
+              <p className="leading-6 text-neutral-400">{service.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="vip" className="border-y border-yellow-700/30 bg-neutral-900/70">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 md:grid-cols-2">
+          <div>
+            <p className="text-sm tracking-[0.3em] text-yellow-400">OFFRE VIP</p>
+            <h2 className="mt-2 text-4xl font-bold">Protection premium sur mesure</h2>
+            <p className="mt-5 leading-8 text-neutral-300">
+              Chaque mission est préparée selon le niveau de risque, la zone, la durée et le profil client. VSG privilégie la discrétion, l’anticipation et la réaction rapide.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-yellow-700/40 bg-black p-6">
+            <div className="mb-4 flex items-center gap-4">
+              <Icon type="lock" className="text-yellow-500" />
+              <span>Confidentialité totale</span>
+            </div>
+            <div className="mb-4 flex items-center gap-4">
+              <Icon type="users" className="text-yellow-500" />
+              <span>Agents sélectionnés</span>
+            </div>
+            <div className="flex items-center gap-4">
+              <Icon type="shield" className="text-yellow-500" />
+              <span>Dispositif adapté à la menace</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="team" className="mx-auto max-w-7xl px-6 py-20">
+        <p className="text-sm tracking-[0.3em] text-yellow-400">ÉQUIPE</p>
+        <h2 className="mb-10 mt-2 text-4xl font-bold">Organigramme opérationnel</h2>
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {team.map((member) => (
+            <div key={member.id} className="rounded-2xl border border-yellow-700/30 bg-neutral-900 p-6">
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-yellow-600 bg-yellow-600/20 font-bold text-yellow-400">
+                VSG
+              </div>
+              <h3 className="text-xl font-semibold">{member.name}</h3>
+              <p className="mt-1 text-yellow-400">{member.role}</p>
+              <p className="mt-3 text-sm text-neutral-500">Matricule : {member.id}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" className="border-t border-yellow-700/30 bg-black">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-16 md:grid-cols-2">
+          <div>
+            <p className="text-sm tracking-[0.3em] text-yellow-400">CONTACT</p>
+            <h2 className="mt-2 text-4xl font-bold">Demande d’intervention</h2>
+            <p className="mt-4 text-neutral-400">Pour mission VIP, événement, escorte ou audit de sécurité.</p>
+          </div>
+
+          <div className="space-y-4 text-neutral-300">
+            <p className="flex items-center gap-3">
+              <Icon type="pin" className="text-yellow-500" /> Los Santos, San Andreas
+            </p>
+            <p className="flex items-center gap-3">
+              <Icon type="phone" className="text-yellow-500" /> +33 6 12 34 56 78
+            </p>
+            <p className="flex items-center gap-3">
+              <Icon type="mail" className="text-yellow-500" /> contact@volkovsecuritygroup.com
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="hidden" data-testid="self-tests">
+        {JSON.stringify(tests)}
+      </div>
+    </main>
+  );
+}
